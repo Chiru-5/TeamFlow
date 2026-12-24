@@ -3,6 +3,7 @@ import { Calendar, FolderKanban, Pencil, Trash2, User } from 'lucide-react';
 import { Modal } from '../common/Modal';
 import { Badge } from '../common/Badge';
 import { Button } from '../common/Button';
+import { TaskComments } from './TaskComments';
 
 export function TaskDetailModal({
   task,
@@ -100,7 +101,7 @@ export function TaskDetailModal({
           </div>
         )}
 
-        {commentsSection}
+        {commentsSection || <TaskComments taskId={task._id} />}
       </div>
     </Modal>
   );
