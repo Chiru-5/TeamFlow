@@ -6,15 +6,13 @@ import { AppLayout } from './layouts/AppLayout';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { DashboardPage } from './pages/DashboardPage';
 
-function DashboardPlaceholder() {
-  const { user } = useAuth();
+function WorkspaceSectionPlaceholder({ title }) {
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h1 className="text-xl font-bold text-slate-900">Welcome, {user?.name}</h1>
-      <p className="mt-1 text-sm text-slate-600">
-        Your TeamFlow workspace is ready. Dashboard analytics will appear here in Phase 3.
-      </p>
+      <h1 className="text-xl font-bold text-slate-900">{title}</h1>
+      <p className="mt-1 text-sm text-slate-600">Coming up in the next implementation phase.</p>
     </div>
   );
 }
@@ -30,12 +28,12 @@ export function AppRoutes() {
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
-          <Route path="/dashboard" element={<DashboardPlaceholder />} />
-          <Route path="/my-tasks" element={<DashboardPlaceholder />} />
-          <Route path="/projects" element={<DashboardPlaceholder />} />
-          <Route path="/team" element={<DashboardPlaceholder />} />
-          <Route path="/activity" element={<DashboardPlaceholder />} />
-          <Route path="/settings" element={<DashboardPlaceholder />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/my-tasks" element={<WorkspaceSectionPlaceholder title="My Tasks" />} />
+          <Route path="/projects" element={<WorkspaceSectionPlaceholder title="Projects" />} />
+          <Route path="/team" element={<WorkspaceSectionPlaceholder title="Team" />} />
+          <Route path="/activity" element={<WorkspaceSectionPlaceholder title="Activity" />} />
+          <Route path="/settings" element={<WorkspaceSectionPlaceholder title="Settings" />} />
         </Route>
       </Route>
 
