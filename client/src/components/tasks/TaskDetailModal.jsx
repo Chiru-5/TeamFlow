@@ -47,38 +47,38 @@ export function TaskDetailModal({
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
             Description
           </h3>
-          <p className="text-sm text-slate-700 whitespace-pre-wrap bg-slate-50 rounded-lg p-3.5 border border-slate-200">
+          <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap bg-slate-50 dark:bg-slate-800/70 rounded-lg p-3.5 border border-slate-200 dark:border-slate-700">
             {task.description || 'No description provided.'}
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>
-            <p className="text-xs font-medium text-slate-500">Assigned to</p>
-            <p className="mt-1 flex items-center gap-1.5 text-slate-900 font-medium">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Assigned to</p>
+            <p className="mt-1 flex items-center gap-1.5 text-slate-900 dark:text-slate-100 font-medium">
               <User className="w-4 h-4 text-slate-400" />
               {task.assignedTo?.name || 'Unassigned'}
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">Due date</p>
-            <p className="mt-1 flex items-center gap-1.5 text-slate-900 font-medium">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Due date</p>
+            <p className="mt-1 flex items-center gap-1.5 text-slate-900 dark:text-slate-100 font-medium">
               <Calendar className="w-4 h-4 text-slate-400" />
               {task.dueDate ? new Date(task.dueDate).toLocaleDateString() : 'No due date'}
             </p>
           </div>
           <div>
-            <label htmlFor="detail-status" className="block text-xs font-medium text-slate-500">
+            <label htmlFor="detail-status" className="block text-xs font-medium text-slate-500 dark:text-slate-400">
               Update status
             </label>
             <select
               id="detail-status"
               value={task.status}
               onChange={(e) => onStatusChange(task._id, e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             >
               <option value="TODO">To Do</option>
               <option value="IN_PROGRESS">In Progress</option>

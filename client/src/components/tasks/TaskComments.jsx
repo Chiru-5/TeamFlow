@@ -56,8 +56,8 @@ export function TaskComments({ taskId }) {
   };
 
   return (
-    <div className="pt-4 border-t border-slate-200 space-y-4">
-      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+    <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
         Discussion ({comments.length})
       </h3>
 
@@ -69,7 +69,7 @@ export function TaskComments({ taskId }) {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="Write a comment..."
-          className="flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+          className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
         />
         <Button type="submit" size="sm" loading={submitting} disabled={!content.trim()}>
           <Send className="w-3.5 h-3.5" />
@@ -89,10 +89,10 @@ export function TaskComments({ taskId }) {
             return (
               <li
                 key={comment._id}
-                className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-sm"
+                className="rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 text-sm"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium text-slate-900 text-xs">
+                  <span className="font-medium text-slate-900 dark:text-slate-100 text-xs">
                     {comment.author?.name || 'User'}
                   </span>
                   <div className="flex items-center gap-2">
@@ -111,7 +111,9 @@ export function TaskComments({ taskId }) {
                     )}
                   </div>
                 </div>
-                <p className="mt-1 text-slate-700 whitespace-pre-wrap">{comment.content}</p>
+                <p className="mt-1 text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
+                  {comment.content}
+                </p>
               </li>
             );
           })}

@@ -17,12 +17,14 @@ export function TaskCard({
       draggable={draggable}
       onDragStart={(e) => onDragStart?.(e, task)}
       onClick={() => onSelect?.(task)}
-      className={`bg-white rounded-lg border border-slate-200 p-3.5 shadow-sm hover:border-indigo-300 transition-colors cursor-pointer ${
+      className={`bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-600 transition-colors cursor-pointer ${
         draggable ? 'active:opacity-75' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <h4 className="text-sm font-semibold text-slate-900 line-clamp-2">{task.title}</h4>
+        <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 line-clamp-2">
+          {task.title}
+        </h4>
         <Badge value={task.priority} className="shrink-0" />
       </div>
 
@@ -31,7 +33,7 @@ export function TaskCard({
           {task.labels.slice(0, 3).map((label) => (
             <span
               key={label}
-              className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium"
+              className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium"
             >
               {label}
             </span>
@@ -39,7 +41,7 @@ export function TaskCard({
         </div>
       )}
 
-      <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-500">
+      <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-2 min-w-0">
           <span className="inline-flex items-center gap-1 truncate">
             <User className="w-3.5 h-3.5 shrink-0" />
@@ -71,7 +73,7 @@ export function TaskCard({
             value={task.status}
             onChange={(e) => onStatusChange(task._id, e.target.value)}
             aria-label={`Change status for ${task.title}`}
-            className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500"
           >
             <option value="TODO">To Do</option>
             <option value="IN_PROGRESS">In Progress</option>

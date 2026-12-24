@@ -69,17 +69,19 @@ export function SettingsPage() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Account Settings</h1>
-        <p className="text-sm text-slate-600 mt-0.5">
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Account Settings</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
           Manage your profile information and account security.
         </p>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Profile Information</h2>
-            <p className="text-xs text-slate-500 mt-0.5">{user?.email}</p>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+              Profile Information
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{user?.email}</p>
           </div>
           <Badge value={user?.role} />
         </div>
@@ -108,10 +110,10 @@ export function SettingsPage() {
         </form>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <div className="border-b border-slate-100 pb-4">
-          <h2 className="text-base font-semibold text-slate-900">Change Password</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white">Change Password</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Ensure your account stays secure with a strong password.
           </p>
         </div>

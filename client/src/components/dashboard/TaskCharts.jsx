@@ -31,9 +31,13 @@ export function TaskCharts({ byStatus = [], byPriority = [] }) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-        <h2 className="text-base font-semibold text-slate-900">Task Completion &amp; Status</h2>
-        <p className="text-xs text-slate-500 mt-0.5">Distribution across workflow stages</p>
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+          Task Completion &amp; Status
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          Distribution across workflow stages
+        </p>
         <div className="h-64 mt-4">
           {!hasTasks ? (
             <div className="h-full flex items-center justify-center text-sm text-slate-400">
@@ -60,9 +64,13 @@ export function TaskCharts({ byStatus = [], byPriority = [] }) {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-        <h2 className="text-base font-semibold text-slate-900">Task Priority Distribution</h2>
-        <p className="text-xs text-slate-500 mt-0.5">Breakdown by urgency level</p>
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+          Task Priority Distribution
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          Breakdown by urgency level
+        </p>
         <div className="h-64 mt-4 flex flex-col sm:flex-row items-center">
           {!hasTasks ? (
             <div className="w-full h-full flex items-center justify-center text-sm text-slate-400">
@@ -102,9 +110,11 @@ export function TaskCharts({ byStatus = [], byPriority = [] }) {
                         className="w-2.5 h-2.5 rounded-full"
                         style={{ backgroundColor: PRIORITY_COLORS[item.priority] }}
                       />
-                      <span className="text-slate-600">{item.label}</span>
+                      <span className="text-slate-600 dark:text-slate-400">{item.label}</span>
                     </div>
-                    <span className="font-semibold text-slate-900">{item.count}</span>
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">
+                      {item.count}
+                    </span>
                   </div>
                 ))}
               </div>

@@ -182,21 +182,22 @@ export function ProjectDetailPage() {
 
       <Alert type="error" message={error} />
 
-      <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-slate-900">{project.name}</h1>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{project.name}</h1>
               <Badge value={project.status} />
             </div>
-            <p className="mt-2 text-sm text-slate-600 max-w-3xl">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
               {project.description || 'No project description provided.'}
             </p>
           </div>
 
-          <div className="text-sm text-slate-600 space-y-1 shrink-0">
+          <div className="text-sm text-slate-600 dark:text-slate-400 space-y-1 shrink-0">
             <p>
-              <span className="font-medium text-slate-800">Manager:</span> {project.owner?.name}
+              <span className="font-medium text-slate-800 dark:text-slate-200">Manager:</span>{' '}
+              {project.owner?.name}
             </p>
             {project.startDate && (
               <p className="flex items-center gap-1.5">
@@ -229,11 +230,11 @@ export function ProjectDetailPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
           <div className="flex items-center gap-2">
             <Users className="w-5 h-5 text-indigo-600" />
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
               Team Members ({project.members.length})
             </h2>
           </div>
@@ -244,7 +245,7 @@ export function ProjectDetailPage() {
                 value={selectedUserId}
                 onChange={(e) => setSelectedUserId(e.target.value)}
                 aria-label="Select user to add"
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               >
                 <option value="">Add existing user...</option>
                 {availableUsers.map((u) => (
@@ -267,13 +268,13 @@ export function ProjectDetailPage() {
             return (
               <div
                 key={m._id}
-                className="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50/50"
+                className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-900 truncate">
-                    {m.name} {isOwner && <span className="text-xs text-indigo-600">(Owner)</span>}
+                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                    {m.name} {isOwner && <span className="text-xs text-indigo-600 dark:text-indigo-400">(Owner)</span>}
                   </p>
-                  <p className="text-xs text-slate-500 truncate">{m.email}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{m.email}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <Badge value={m.role} />
@@ -297,7 +298,9 @@ export function ProjectDetailPage() {
 
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <h2 className="text-lg font-bold text-slate-900">Project Tasks ({tasks.length})</h2>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            Project Tasks ({tasks.length})
+          </h2>
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -306,16 +309,18 @@ export function ProjectDetailPage() {
                 value={taskSearch}
                 onChange={(e) => setTaskSearch(e.target.value)}
                 placeholder="Search tasks..."
-                className="pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
               />
             </div>
 
-            <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1">
+            <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1">
               <button
                 type="button"
                 onClick={() => setView('board')}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium ${
-                  view === 'board' ? 'bg-indigo-600 text-white' : 'text-slate-600'
+                  view === 'board'
+                    ? 'bg-indigo-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
                 <Columns3 className="w-3.5 h-3.5" />
@@ -325,7 +330,9 @@ export function ProjectDetailPage() {
                 type="button"
                 onClick={() => setView('list')}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium ${
-                  view === 'list' ? 'bg-indigo-600 text-white' : 'text-slate-600'
+                  view === 'list'
+                    ? 'bg-indigo-600 text-white'
+                    : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
                 <List className="w-3.5 h-3.5" />

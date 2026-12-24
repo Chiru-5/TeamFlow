@@ -33,8 +33,8 @@ export function ActivityPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Activity Timeline</h1>
-        <p className="text-sm text-slate-600 mt-0.5">
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Activity Timeline</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
           Audit trail of project updates, task assignments, status transitions, and comments.
         </p>
       </div>
@@ -52,12 +52,14 @@ export function ActivityPage() {
           description="Actions across your projects and tasks will appear here."
         />
       ) : (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm divide-y divide-slate-100">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm divide-y divide-slate-100 dark:divide-slate-800">
           {activities.map((item) => (
             <div key={item._id} className="p-4 flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-sm font-medium text-slate-900">{item.description}</p>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                  {item.description}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                   {item.actor?.name || 'System'} • {item.project?.name || 'Project'}
                   {item.task?.title ? ` • ${item.task.title}` : ''}
                 </p>

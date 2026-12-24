@@ -77,8 +77,8 @@ export function ProjectsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Projects</h1>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Projects</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
             Organize team initiatives, track progress, and manage project members.
           </p>
         </div>
@@ -103,14 +103,14 @@ export function ProjectsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search projects by name..."
-            className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+            className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           aria-label="Filter by status"
-          className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
         >
           <option value="">All statuses</option>
           <option value="ACTIVE">Active</option>
@@ -153,31 +153,33 @@ export function ProjectsPage() {
           {projects.map((project) => (
             <div
               key={project._id}
-              className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between hover:border-indigo-200 transition-colors"
+              className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between hover:border-indigo-200 dark:hover:border-indigo-700 transition-colors"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <Link
                     to={`/projects/${project._id}`}
-                    className="text-base font-semibold text-slate-900 hover:text-indigo-600 transition-colors line-clamp-1"
+                    className="text-base font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors line-clamp-1"
                   >
                     {project.name}
                   </Link>
                   <Badge value={project.status} />
                 </div>
 
-                <p className="mt-2 text-sm text-slate-600 line-clamp-2 min-h-[2.5rem]">
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-2 min-h-[2.5rem]">
                   {project.description || 'No description provided.'}
                 </p>
 
                 <div className="mt-4">
-                  <div className="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                  <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
                     <span>
                       Progress ({project.completedTasks}/{project.totalTasks} tasks)
                     </span>
-                    <span className="font-semibold text-slate-700">{project.progress}%</span>
+                    <span className="font-semibold text-slate-700 dark:text-slate-200">
+                      {project.progress}%
+                    </span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div
                       className="h-full bg-indigo-600 rounded-full transition-all"
                       style={{ width: `${project.progress}%` }}

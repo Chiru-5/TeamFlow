@@ -105,26 +105,32 @@ export function TaskModal({
         />
 
         <div>
-          <label htmlFor="task-desc" className="block text-sm font-medium text-slate-700 mb-1.5">
+          <label
+            htmlFor="task-desc"
+            className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+          >
             Description
           </label>
           <textarea
             id="task-desc"
             rows={3}
             placeholder="Acceptance criteria and implementation notes..."
-            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
             {...register('description')}
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label htmlFor="task-assignee" className="block text-sm font-medium text-slate-700 mb-1.5">
+            <label
+              htmlFor="task-assignee"
+              className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+            >
               Assign to
             </label>
             <select
               id="task-assignee"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               {...register('assignedTo')}
             >
               <option value="">Unassigned</option>
@@ -141,12 +147,15 @@ export function TaskModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label htmlFor="task-priority" className="block text-sm font-medium text-slate-700 mb-1.5">
+            <label
+              htmlFor="task-priority"
+              className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+            >
               Priority
             </label>
             <select
               id="task-priority"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               {...register('priority')}
             >
               <option value="LOW">Low</option>
@@ -157,12 +166,15 @@ export function TaskModal({
           </div>
 
           <div>
-            <label htmlFor="task-status" className="block text-sm font-medium text-slate-700 mb-1.5">
+            <label
+              htmlFor="task-status"
+              className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+            >
               Status
             </label>
             <select
               id="task-status"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               {...register('status')}
             >
               <option value="TODO">To Do</option>
