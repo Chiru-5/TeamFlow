@@ -9,6 +9,7 @@ import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { MyTasksPage } from './pages/MyTasksPage';
 
 function WorkspaceSectionPlaceholder({ title }) {
   return (
@@ -31,7 +32,7 @@ export function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/my-tasks" element={<WorkspaceSectionPlaceholder title="My Tasks" />} />
+          <Route path="/my-tasks" element={<MyTasksPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:id" element={<ProjectDetailPage />} />
           <Route path="/team" element={<WorkspaceSectionPlaceholder title="Team" />} />

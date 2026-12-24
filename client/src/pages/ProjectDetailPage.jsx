@@ -1,40 +1,72 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Calendar, UserPlus, Users, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  Calendar,
+  Columns3,
+  List,
+  Plus,
+  Search,
+  UserPlus,
+  Users,
+  X,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { projectService } from '../services/projectService';
+import { taskService } from '../services/taskService';
 import api from '../services/api';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { Spinner } from '../components/common/Spinner';
 import { Alert } from '../components/common/Alert';
+import { ConfirmDialog } from '../components/common/ConfirmDialog';
+import { TaskModal } from '../components/tasks/TaskModal';
+import { TaskListView } from '../components/tasks/TaskListView';
+import { KanbanBoard } from '../components/tasks/KanbanBoard';
+import { TaskDetailModal } from '../components/tasks/TaskDetailModal';
 
 export function ProjectDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
   const [project, setProject] = useState(null);
+  const [tasks, setTasks] = useState([]);
   const [allUsers, setAllUsers] = useState([]);
   const [selectedUserId, setSelectedUserId] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
 
-  const loadProject = useCallback(async () => {
+  const [view, setView] = useState('board');
+  const [taskSearch, setTaskSearch] = useState('');
+  const [taskModalOpen, setTaskModalOpen] = useState(false);
+  const [editingTask, setEditingTask] = useState(null);
+  const [selectedTask, setSelectedTask] = useState(null);
+  const [deletingTask, setDeletingTask] = useState(null);
+
+  const loadData = useCallback(async () => {
     try {
       setLoading(true);
       setError('');
-      const data = await projectService.getById(id);
-      setProject(data);
+      const [projData, taskData] = await Promise.all([
+        projectService.getById(id),
+        taskService.getAll({
+          project: id,
+          limit: 100,
+          ...(taskSearch ? { search: taskSearch } : {}),
+        }),
+      ]);
+      setProject(projData);
+      setTasks(taskData.items || []);
     } catch (err) {
       setError(err.message || 'Failed to load project');
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [id, taskSearch]);
 
   useEffect(() => {
-    loadProject();
-  }, [loadProject]);
+    loadData();
+  }, [loadData]);
 
   const canManage =
     project && (user?.role === 'ADMIN' || project.owner?._id === user?._id);
@@ -69,6 +101,7 @@ export function ProjectDetailPage() {
       setError('');
       const updated = await projectService.removeMember(id, memberId);
       setProject(updated);
+      await loadData();
     } catch (err) {
       setError(err.message || 'Failed to remove member');
     } finally {
@@ -76,7 +109,43 @@ export function ProjectDetailPage() {
     }
   };
 
-  if (loading) {
+  const handleSaveTask = async (payload) => {
+    if (editingTask) {
+      await taskService.update(editingTask._id, payload);
+    } else {
+      await taskService.create(payload);
+    }
+    await loadData();
+  };
+
+  const handleStatusChange = async (taskId, status) => {
+    try {
+      const updated = await taskService.updateStatus(taskId, status);
+      setTasks((prev) => prev.map((t) => (t._id === taskId ? updated : t)));
+      if (selectedTask?._id === taskId) setSelectedTask(updated);
+      const refreshedProject = await projectService.getById(id);
+      setProject(refreshedProject);
+    } catch (err) {
+      setError(err.message || 'Failed to update task status');
+    }
+  };
+
+  const handleDeleteTask = async () => {
+    if (!deletingTask) return;
+    try {
+      setActionLoading(true);
+      await taskService.remove(deletingTask._id);
+      setDeletingTask(null);
+      setSelectedTask(null);
+      await loadData();
+    } catch (err) {
+      setError(err.message || 'Failed to delete task');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  if (loading && !project) {
     return (
       <div className="py-20 flex justify-center">
         <Spinner size="lg" />
@@ -225,6 +294,112 @@ export function ProjectDetailPage() {
           })}
         </div>
       </div>
+
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <h2 className="text-lg font-bold text-slate-900">Project Tasks ({tasks.length})</h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={taskSearch}
+                onChange={(e) => setTaskSearch(e.target.value)}
+                placeholder="Search tasks..."
+                className="pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              />
+            </div>
+
+            <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1">
+              <button
+                type="button"
+                onClick={() => setView('board')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium ${
+                  view === 'board' ? 'bg-indigo-600 text-white' : 'text-slate-600'
+                }`}
+              >
+                <Columns3 className="w-3.5 h-3.5" />
+                Board
+              </button>
+              <button
+                type="button"
+                onClick={() => setView('list')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium ${
+                  view === 'list' ? 'bg-indigo-600 text-white' : 'text-slate-600'
+                }`}
+              >
+                <List className="w-3.5 h-3.5" />
+                List
+              </button>
+            </div>
+
+            {canManage && (
+              <Button
+                size="sm"
+                onClick={() => {
+                  setEditingTask(null);
+                  setTaskModalOpen(true);
+                }}
+              >
+                <Plus className="w-4 h-4" />
+                New Task
+              </Button>
+            )}
+          </div>
+        </div>
+
+        {view === 'board' ? (
+          <KanbanBoard
+            tasks={tasks}
+            onSelect={(t) => setSelectedTask(t)}
+            onStatusChange={handleStatusChange}
+          />
+        ) : (
+          <TaskListView
+            tasks={tasks}
+            onSelect={(t) => setSelectedTask(t)}
+            onStatusChange={handleStatusChange}
+            canManage={canManage}
+            onEdit={(t) => {
+              setEditingTask(t);
+              setTaskModalOpen(true);
+            }}
+            onDelete={(t) => setDeletingTask(t)}
+          />
+        )}
+      </div>
+
+      <TaskModal
+        isOpen={taskModalOpen}
+        onClose={() => setTaskModalOpen(false)}
+        onSave={handleSaveTask}
+        projectId={id}
+        members={project.members}
+        initialTask={editingTask}
+      />
+
+      <TaskDetailModal
+        task={selectedTask}
+        isOpen={Boolean(selectedTask)}
+        onClose={() => setSelectedTask(null)}
+        onStatusChange={handleStatusChange}
+        canManage={canManage}
+        onEdit={(t) => {
+          setSelectedTask(null);
+          setEditingTask(t);
+          setTaskModalOpen(true);
+        }}
+        onDelete={(t) => setDeletingTask(t)}
+      />
+
+      <ConfirmDialog
+        isOpen={Boolean(deletingTask)}
+        onClose={() => setDeletingTask(null)}
+        onConfirm={handleDeleteTask}
+        loading={actionLoading}
+        title="Delete Task"
+        message={`Are you sure you want to delete "${deletingTask?.title}"?`}
+      />
     </div>
   );
 }
