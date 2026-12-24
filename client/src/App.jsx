@@ -11,15 +11,8 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { MyTasksPage } from './pages/MyTasksPage';
 import { ActivityPage } from './pages/ActivityPage';
-
-function WorkspaceSectionPlaceholder({ title }) {
-  return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-      <h1 className="text-xl font-bold text-slate-900">{title}</h1>
-      <p className="mt-1 text-sm text-slate-600">Coming up in the next implementation phase.</p>
-    </div>
-  );
-}
+import { TeamPage } from './pages/TeamPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export function AppRoutes() {
   return (
@@ -36,9 +29,9 @@ export function AppRoutes() {
           <Route path="/my-tasks" element={<MyTasksPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:id" element={<ProjectDetailPage />} />
-          <Route path="/team" element={<WorkspaceSectionPlaceholder title="Team" />} />
+          <Route path="/team" element={<TeamPage />} />
           <Route path="/activity" element={<ActivityPage />} />
-          <Route path="/settings" element={<WorkspaceSectionPlaceholder title="Settings" />} />
+          <Route path="/settings" element={<SettingsPage />} />
         </Route>
       </Route>
 
